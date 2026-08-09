@@ -9,8 +9,10 @@ async function start() {
 
     await connectDatabase();
 
-    app.listen(process.env.PORT, () => {
-        console.log(`Running on ${process.env.PORT}`);
+    const PORT = process.env.PORT ?? 3000;
+
+    app.listen(PORT, () => {
+        console.log(`Running on port ${PORT}`);
     });
 
 }
