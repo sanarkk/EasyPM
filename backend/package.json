@@ -4,7 +4,7 @@
   "description": "EasyPM is an AI-powered project assistant for small teams, perfect for university student groups and class projects. Create and assign tasks, and EasyPM automatically follows up, schedules meetings, sends emails, tracks progress, and shares clear project statistics—no dedicated project manager needed.",
   "main": "index.js",
   "scripts": {
-    "dev": "ts-node-dev --respawn backend/server.ts",
+    "dev": "ts-node-dev --respawn server.ts",
     "build": "tsc",
     "start": "node dist/server.js"
   },

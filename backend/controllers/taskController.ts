@@ -30,6 +30,9 @@ export async function createTask(req: Request, res: Response) {
             dueDate
         });
 
+        await task.populate("assignee", "username email");
+        await task.populate("createdBy", "username email");
+
         res.status(201).json(task);
     } catch (err) {
         res.status(500).json({ message: "Server Error" });
@@ -105,6 +108,9 @@ export async function updateTask(req: Request, res: Response) {
         if (dueDate !== undefined) task.dueDate = dueDate;
 
         await task.save();
+
+        await task.populate("assignee", "username email");
+        await task.populate("createdBy", "username email");
 
         res.json(task);
     } catch (err) {
