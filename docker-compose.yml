@@ -4,30 +4,36 @@ services:
 
   mongodb:
     image: mongo:8
-    container_name: easypm_db
+    container_name: mongodb
     restart: unless-stopped
-
     ports:
       - "27017:27017"
-
     volumes:
       - mongo_data:/data/db
 
   backend:
-    build: .
-
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
     container_name: express-backend
-
     restart: unless-stopped
-
     ports:
       - "3000:3000"
-
     depends_on:
       - mongodb
-
     env_file:
       - .env
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: react-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
 
 volumes:
   mongo_data:
